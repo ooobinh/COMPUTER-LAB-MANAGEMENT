@@ -1,0 +1,64 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor Student
+actor Admin
+actor "Backend API" as API
+actor "Local Storage" as LS
+
+rectangle "Computer Lab Management System" {
+  usecase "Dang nhap" as UC_Login
+  usecase "Dang xuat" as UC_Logout
+
+  usecase "Xem danh sach phong may" as UC_ViewRooms
+  usecase "Xem tinh trang phong/may" as UC_ViewStatus
+  usecase "Dat phong may" as UC_CreateBooking
+  usecase "Huy dat phong" as UC_CancelBooking
+  usecase "Xem lich su dat phong" as UC_ViewHistory
+  usecase "Bao cao su co may tinh" as UC_ReportIncident
+
+  usecase "Xem dashboard tong quan" as UC_Dashboard
+  usecase "Xem danh sach may tinh" as UC_ViewComputers
+  usecase "Xem chi tiet may tinh" as UC_ComputerDetail
+  usecase "Quan ly booking" as UC_ManageBooking
+  usecase "Len lich bao tri" as UC_ScheduleMaintenance
+  usecase "Cap nhat trang thai bao tri" as UC_UpdateMaintenance
+  usecase "Quan ly su co" as UC_ManageIncident
+  usecase "Xem bao cao/analytics" as UC_Analytics
+}
+
+Student --> UC_Login
+Student --> UC_Logout
+Student --> UC_ViewRooms
+Student --> UC_ViewStatus
+Student --> UC_CreateBooking
+Student --> UC_CancelBooking
+Student --> UC_ViewHistory
+Student --> UC_ReportIncident
+
+Admin --> UC_Login
+Admin --> UC_Logout
+Admin --> UC_Dashboard
+Admin --> UC_ViewComputers
+Admin --> UC_ComputerDetail
+Admin --> UC_ManageBooking
+Admin --> UC_ScheduleMaintenance
+Admin --> UC_UpdateMaintenance
+Admin --> UC_ManageIncident
+Admin --> UC_Analytics
+
+UC_Login ..> LS : <<include>> save session
+UC_Login ..> API : <<include>> authenticate
+UC_ViewRooms ..> API : <<include>> get rooms
+UC_ViewStatus ..> API : <<include>> get computers
+UC_CreateBooking ..> API : <<include>> create booking
+UC_CancelBooking ..> API : <<include>> cancel booking
+UC_ViewHistory ..> API : <<include>> get bookings
+UC_ReportIncident ..> API : <<include>> create incident
+
+UC_CreateBooking ..> UC_ViewStatus : <<include>>
+UC_CancelBooking ..> UC_ViewHistory : <<extend>>
+UC_ComputerDetail ..> UC_ViewComputers : <<extend>>
+UC_UpdateMaintenance ..> UC_ScheduleMaintenance : <<extend>>
+@enduml
